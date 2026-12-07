@@ -20,7 +20,7 @@ for (const path of PAGES) {
   if (res.status !== 200) problems.push(`status ${res.status}`);
 
   // Em-dash check (brief hard constraint).
-  if (html.includes('—')) problems.push('contains an em-dash (U+2014)');
+  if (html.includes(String.fromCharCode(0x2014))) problems.push('contains an em-dash (U+2014)');
 
   // Every <img> needs width and height.
   const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);

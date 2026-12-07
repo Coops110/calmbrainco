@@ -2,7 +2,7 @@
 // Hand-coded HTML/CSS rendered to PDF + PNG via headless Chrome (Playwright),
 // same pipeline as the other Calm Brain Co products (see
 // scripts/build-adhd-home-reset-planner.mjs, which this file is adapted
-// from). Not part of `npm run build` — run manually once, like
+// from). Not part of `npm run build`: run manually once, like
 // generate-icons.mjs.
 //
 // Outputs:

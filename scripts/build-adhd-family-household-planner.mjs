@@ -2,7 +2,7 @@
 // Hand-coded HTML/CSS rendered to PDF + PNG via headless Chrome (Playwright),
 // adapted directly from scripts/build-adhd-home-reset-planner.mjs (same
 // pipeline philosophy, same brand tokens, same component helpers). Not part
-// of `npm run build` — run manually once, like the other product builders.
+// of `npm run build`: run manually once, like the other product builders.
 //
 // Outputs:
 //   1. C:\Users\ccoop\Documents\Etsy Printables\ADHD Family and Household Planner\

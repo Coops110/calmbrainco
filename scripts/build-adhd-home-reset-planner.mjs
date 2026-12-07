@@ -3,7 +3,7 @@
 // same pipeline philosophy as the first two Calm Brain Co products (see
 // Jarvis Vault > 12 - Calm Brain Co > Calm Brain Co Setup and Status.md,
 // "Canva's AI design generator was tried first and abandoned"). Not part of
-// `npm run build` — run manually once, like generate-icons.mjs.
+// `npm run build`: run manually once, like generate-icons.mjs.
 //
 // Outputs:
 //   1. C:\Users\ccoop\Documents\Etsy Printables\ADHD Home Reset Planner\

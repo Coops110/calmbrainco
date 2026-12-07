@@ -1,0 +1,14 @@
+#!/bin/sh
+# Refuse any commit that adds an em-dash, in any form: the character itself,
+# the JS escape (backslash u2014) or the HTML entities. Chris's rule,
+# 2026-12-05. Fix the text with a colon, comma, full stop or brackets.
+# Never bypass. The guard files themselves are exempt, since they name the forms.
+DASH=$(printf '\342\200\224')
+ADDED=$(git diff --cached -U0 --no-color -- . ':!scripts/check-no-emdash.mjs' ':!.githooks' ':!CLAUDE.md' | grep '^+' | grep -v '^+++')
+HITS=$(printf '%s\n' "$ADDED" | grep -i -F -e "$DASH" -e '\u2014' -e '\u{2014}' -e '&mdash;' -e '&#8212;' -e '&#x2014;')
+if [ -n "$HITS" ]; then
+  echo "pre-commit: blocked, the staged changes add an em-dash:" >&2
+  printf '%s\n' "$HITS" | head -20 >&2
+  exit 1
+fi
+exit 0

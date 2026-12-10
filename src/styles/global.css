@@ -269,6 +269,23 @@ p + p { margin-top: 0.9em; }
 .stack .paper--front { position: relative; z-index: 1; }
 @media (max-width: 479px) { .desk { padding: 22px 22px 22px 34px; } .stack .paper--behind { transform: translate(-14px, 14px) rotate(-2.2deg); } }
 
+/* Phones: the planner picture goes between the promise and the price, so it
+   is on the first screen. Pin visitors arrive from a picture of a page; a
+   text-only first screen read as the wrong place (Calm Brain GA, Dec 2026:
+   product pages held people about 5 seconds). display: contents lets the
+   copy's children and the picture share one grid, ordered here. */
+@media (max-width: 879px) {
+  .phero .wrap { gap: 18px; }
+  .phero__copy { display: contents; }
+  .phero__copy > .crumb { order: 1; }
+  .phero__copy > h1 { order: 2; }
+  .phero__copy > .phero__promise { order: 3; }
+  .phero .desk { order: 4; padding: 14px 14px 14px 24px; }
+  .phero .desk .stack { max-width: 200px; }
+  .phero__copy > .phero__buy { order: 5; }
+  .phero__copy > .facts { order: 6; }
+}
+
 /* Every page: index + strip (product page) */
 .pages__tools { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
 .index { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 2px; flex: 1 1 520px; }

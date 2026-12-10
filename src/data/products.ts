@@ -82,6 +82,10 @@ export interface Product {
   gumroad: string;
   payhip: string;
   pages: ProductPage[];
+  // The page shown first in the product hero. Not the cover: a pin shows
+  // a real inside page, and someone tapping it should land on that kind of
+  // picture, not a mostly blank title sheet. Falls back to the second page.
+  heroPageId?: string;
   // Which other product's listing this one cross-sells on its own page
   // (the "which other product does this pair with" pattern). A slug key
   // into `products`, resolved lazily so products can reference each other
@@ -91,6 +95,7 @@ export interface Product {
 
 export const budgetPlanner: Product = {
   slug: 'budget-planner',
+  heroPageId: 'bill-tracker',
   title: 'ADHD-Friendly Budget Planner',
   shortName: 'Budget',
   price: 3.99,
@@ -113,6 +118,7 @@ export const budgetPlanner: Product = {
 
 export const homeResetPlanner: Product = {
   slug: 'adhd-home-reset-planner',
+  heroPageId: 'ten-minute-reset',
   title: 'ADHD Home Reset Planner',
   shortName: 'Home Reset',
   price: 3.99,
@@ -137,6 +143,7 @@ export const homeResetPlanner: Product = {
 
 export const studentPlanner: Product = {
   slug: 'adhd-student-planner',
+  heroPageId: 'exam-countdown',
   title: 'ADHD Student Planner',
   shortName: 'Student',
   price: 3.99,
@@ -160,6 +167,7 @@ export const studentPlanner: Product = {
 
 export const workFocusPlanner: Product = {
   slug: 'adhd-work-focus-planner',
+  heroPageId: 'task-breakdown',
   title: 'ADHD Work and Focus Planner',
   shortName: 'Work and Focus',
   price: 3.99,
@@ -183,6 +191,7 @@ export const workFocusPlanner: Product = {
 
 export const familyHouseholdPlanner: Product = {
   slug: 'adhd-family-household-planner',
+  heroPageId: 'week-at-a-glance',
   title: 'ADHD Family and Household Planner',
   shortName: 'Family',
   price: 3.99,

@@ -13,8 +13,8 @@ const { name, price, compareAtPrice, gumroad } = Astro.props;
 </div>
 
 <script>
-  // Phones only: show a one-line buy bar once the hero's buy buttons have
-  // scrolled out of view, hide it again whenever a buy block is on screen.
+  // Phones only: show a one-line buy bar whenever the hero's buy buttons are
+  // out of view, hide it again whenever a buy block is on screen.
   // Progressive enhancement only: without JS the repeated buy band on the
   // page still exists, nothing is lost.
   (function () {
@@ -24,11 +24,17 @@ const { name, price, compareAtPrice, gumroad } = Astro.props;
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
-      const on = visible.size === 0 && window.scrollY > 200;
+      // No scroll threshold: on a phone the hero picture now sits above the
+      // price, so the buy buttons can start just below the first screen. The
+      // bar shows from the start then, keeping price and button in view.
+      const on = visible.size === 0;
       bar.classList.toggle('is-on', on);
       bar.setAttribute('aria-hidden', on ? 'false' : 'true');
       document.body.classList.toggle('has-buybar', on && window.innerWidth < 880);
-    }, { threshold: 0.1 });
+    // 0.6, not 0.1: on a phone the price row can peek over the bottom edge
+    // with the buttons still out of sight, and that must still count as
+    // hidden so the bar (price + button) shows.
+    }, { threshold: 0.6 });
     targets.forEach((t) => io.observe(t));
   })();
 </script>

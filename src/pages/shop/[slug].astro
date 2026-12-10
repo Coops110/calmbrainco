@@ -77,7 +77,9 @@ const jsonLd = [
 ];
 
 const coverPage = product.pages[0];
-const secondPage = product.pages[1];
+// The hero leads with a real inside page and keeps the cover behind it. See
+// heroPageId in products.ts: visitors arrive from pins of inside pages.
+const heroPage = (product.heroPageId && product.pages.find((p) => p.id === product.heroPageId)) || product.pages[1];
 
 const relatedPosts = (await getCollection('blog', (p) => p.data.relatedProduct === slug && !p.data.draft))
   .sort((a, b) => new Date(a.data.publishDate).getTime() - new Date(b.data.publishDate).getTime())
@@ -117,8 +119,8 @@ const relatedPosts = (await getCollection('blog', (p) => p.data.relatedProduct =
         </div>
         <div class="desk">
           <div class="stack">
-            <div class="paper paper--behind" aria-hidden="true"><Image src={secondPage.img} alt="" loading="eager" width={420} /></div>
-            <div class="paper paper--front paper--cover"><Image src={coverPage.img} alt={coverPage.alt} loading="eager" width={420} /></div>
+            <div class="paper paper--behind" aria-hidden="true"><Image src={coverPage.img} alt="" loading="eager" width={420} /></div>
+            <div class="paper paper--front"><Image src={heroPage.img} alt={heroPage.alt} loading="eager" fetchpriority="high" width={420} /></div>
           </div>
         </div>
       </div>

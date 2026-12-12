@@ -93,6 +93,21 @@ const pageGraph = graph([organizationNode, websiteNode, ...jsonLd]);
     gtag('js', new Date());
     gtag('config', GA4_MEASUREMENT_ID);
   </script>
+  <script type="text/javascript" is:inline>
+    // Buy-button clicks to Gumroad or Payhip, as a GA4 event, so buy intent is measurable per product and store.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="gumroad.com"], a[href*="payhip.com"]') : null;
+      if (!a) return;
+      var store = a.href.indexOf('payhip.com') !== -1 ? 'payhip' : 'gumroad';
+      window.dataLayer = window.dataLayer || [];
+      (function () { window.dataLayer.push(arguments); })('event', 'buy_click', {
+        store: store,
+        product_page: location.pathname,
+        link_url: a.href,
+        transport_type: 'beacon'
+      });
+    }, true);
+  </script>
   <script type="text/javascript" define:vars={{ PINTEREST_TAG_ID }}>
     !function(e){if(!window.pintrk){window.pintrk = function () {
     window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var

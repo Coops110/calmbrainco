@@ -86,12 +86,24 @@ const pageGraph = graph([organizationNode, websiteNode, ...jsonLd]);
   <link rel="alternate" type="application/rss+xml" title="Calm Brain Co blog" href="/rss.xml" />
   <link rel="describedby" href="/llms.txt" />
 
-  <script type="text/javascript" async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}></script>
   <script type="text/javascript" define:vars={{ GA4_MEASUREMENT_ID }}>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Page type as GA4's built-in content_group (2026-12-21).
+    var p = location.pathname.split('/').filter(Boolean);
+    var pageType = !p.length ? 'home' : p[0] === 'shop' ? 'product' : p[0] === 'blog' ? 'blog' : 'other';
     gtag('js', new Date());
-    gtag('config', GA4_MEASUREMENT_ID);
+    gtag('config', GA4_MEASUREMENT_ID, { content_group: pageType });
+    // gtag.js is only requested for real browsers: headless test browsers
+    // and Meta's link previewer (the fake "Facebook visitors" found on
+    // 2026-12-12) never load GA. Real people in the Facebook app don't
+    // send these strings.
+    if (!navigator.webdriver && !/bot|crawler|spider|facebookexternalhit|meta-externalagent|HeadlessChrome|Lighthouse/i.test(navigator.userAgent)) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_MEASUREMENT_ID;
+      document.head.appendChild(s);
+    }
   </script>
   <script type="text/javascript" is:inline>
     // Buy-button clicks to Gumroad or Payhip, as a GA4 event, so buy intent is measurable per product and store.

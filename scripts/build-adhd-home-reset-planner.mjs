@@ -331,6 +331,9 @@ h1.pagetitle { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.
 .trow--head span { font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; color: ${C.inkSoft}; text-transform: uppercase; }
 .tcell { display: block; height: 1px; border-bottom: 1px solid ${C.rule}; }
 .tcell--circle { border: none; display:flex; justify-content:flex-start; }
+/* Circle cells hold a 26px circle, so they must not inherit the 1px line height
+   (that collapsed every row and clipped the last circle). */
+.tcell--circle { height: auto; }
 .zonegrid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .zonecard { border-radius: 12px; padding: 14px 16px 16px; display: grid; gap: 10px; }
 .zonecard__n { font-size: 13px; font-weight: 700; color: ${C.sageDeep}; }

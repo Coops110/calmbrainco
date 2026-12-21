@@ -266,6 +266,9 @@ h1.pagetitle { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.
 .tcell { display: block; height: 1px; border-bottom: 1px solid ${C.rule}; }
 .tcell--label { border: none; font-size: 13px; font-weight: 700; color: ${C.ink}; }
 .tcell--circle { border: none; display:flex; justify-content:flex-start; }
+/* Label and circle cells hold real content, so they must not inherit the 1px line height
+   (that collapsed every row and clipped the last one, e.g. DEC on the check-in). */
+.tcell--label, .tcell--circle { height: auto; }
 .note { margin-top: 16px; font-size: 13px; line-height: 1.5; color: ${C.inkSoft}; max-width: 56ch; }
 .cover { padding-top: 200px; text-align: center; display: grid; justify-items: center; gap: 22px; }
 .pill { display: inline-flex; padding: 9px 20px; border-radius: 999px; background: ${C.sageTint}; color: ${C.sageDeep}; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; }

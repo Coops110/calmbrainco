@@ -190,7 +190,7 @@ const pages = [
     alt: 'Big Project Breakdown page: four stacked blocks, the project, this month, this week, and the next tiny step',
     caption: 'The project, this month, this week, then one next tiny step.',
     title: 'Big Project Breakdown',
-    subtitle: "The same mountain-to-pebble mechanism as the ADHD Planner Bundle's Goal Breakdown page, applied to a paper or project instead of a life goal.",
+    subtitle: "One paper or project, broken down from mountain to pebble, so the next step is small enough to start today.",
     body: () => [
       linesBlock({ label: 'THE PROJECT', color: C.peri, count: 1 }),
       linesBlock({ label: 'THIS MONTH', color: C.slateTint, count: 1 }),

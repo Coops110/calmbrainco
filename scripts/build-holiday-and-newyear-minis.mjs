@@ -229,14 +229,14 @@ const newYearPages = [
     alt: 'Monthly Check-In page: a twelve-row table, one row per month, with a did-I-move-toward-it circle and a one-line note column, no streak counter anywhere',
     caption: 'Twelve honest check-ins across the year. No chain to protect, no zero to explain.',
     title: 'Monthly Check-In, Not a Streak',
-    subtitle: 'One circle a month, not thirty a month. A quiet January is still on the page -- it just is not a failure.',
+    subtitle: 'One circle a month, not thirty a month. A quiet January is still on the page. It just is not a failure.',
     body: () => `
       ${labeledCircleThenLineTableBlock({
         headers: ['MONTH', 'MOVED TOWARD IT?', 'ONE NOTE'],
         labels: months,
         colors: [C.slateTint, C.peri],
       })}
-      ${note('No row is a failure. A blank month just means nothing to note that month -- skip it and keep going next month.')}
+      ${note('No row is a failure. A blank month just means nothing to note that month: skip it and keep going next month.')}
     `,
   },
 ];

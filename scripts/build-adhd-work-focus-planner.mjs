@@ -164,7 +164,7 @@ const pages = [
     alt: 'Task Breakdown page: a big task line, four blank steps to get there, and a highlighted next tiny step line',
     caption: 'The big task, broken into steps, then one next tiny step. Pebble, not mountain.',
     title: 'Task Breakdown',
-    subtitle: 'One big task, broken down to its next tiny step. The same honest mechanism as the ADHD Planner Bundle\u2019s Goal Breakdown page, applied to work instead of life goals.',
+    subtitle: 'One big task, broken down to its next tiny step, so you never have to start with the whole thing at once.',
     body: () => `
       ${linesBlock({ label: 'THE BIG TASK', color: C.sand, count: 1 })}
       ${linesBlock({ label: 'STEPS TO GET THERE', hint: 'In any order. Not all of them have to happen today.', color: C.mint, count: 4, lineLabelPrefix: '' })}

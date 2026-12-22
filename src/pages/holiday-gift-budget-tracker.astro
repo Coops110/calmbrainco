@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FaqList from '../components/FaqList.astro';
 import { holidayGiftBudgetTracker, findPage } from '../data/products';
-import { SITE, breadcrumbNode } from '../lib/seo';
+import { SITE, breadcrumbNode, digitalOfferTerms } from '../lib/seo';
 
 const gumroadUrl = holidayGiftBudgetTracker.gumroad;
 const payhipUrl = holidayGiftBudgetTracker.payhip;
@@ -38,6 +38,7 @@ const jsonLd = [
       url: gumroadUrl,
       availability: 'https://schema.org/InStock',
       seller: { '@type': 'OnlineStore', '@id': `${SITE}/#organization` },
+      ...digitalOfferTerms,
     },
     isRelatedTo: { '@id': `${SITE}/shop/budget-planner/#product` },
   },

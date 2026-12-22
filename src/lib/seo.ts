@@ -66,3 +66,30 @@ export function faqNode(canonicalUrl: string, faq: Array<{ q: string; a: string 
 export function graph(nodes: unknown[]) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) });
 }
+
+// Return policy and delivery for every Offer (added 2026-12-22 after Search Console
+// flagged hasMerchantReturnPolicy and shippingDetails as missing). The refund is the
+// real one shown on every Gumroad and Payhip listing: email within 30 days for a full
+// refund. Delivery is an instant digital download, so it is free with no handling or
+// transit time. Main audiences are the US and UK.
+const offerCountries = ['US', 'GB'];
+export const digitalOfferTerms = {
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: offerCountries,
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 30,
+    returnFees: 'https://schema.org/FreeReturn',
+    refundType: 'https://schema.org/FullRefund',
+  },
+  shippingDetails: offerCountries.map((country) => ({
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: country },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+      transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+    },
+  })),
+};

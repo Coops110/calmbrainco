@@ -18,7 +18,7 @@ The moment self-care becomes something you can fail at, it stops doing its job. 
 
 ## What are the four questions
 
-The page asks four plain things: hours of sleep, whether you moved today, how many glasses of water, and a quick mood check, plus a line for one good thing that happened today. No total, no average, no grade.
+Write down four plain things on any piece of paper: hours of sleep, whether you moved today, how many glasses of water, and a quick mood check, plus a line for one good thing that happened today. No total, no average, no grade.
 
 ## How often should you check in
 
@@ -26,8 +26,8 @@ Weekly, or whenever you think of it. There is no required cadence.
 
 ## What do you do with a bad week
 
-Adjust one thing, or adjust nothing and just notice. There is no guilt framing built into the page and none intended here either.
+Adjust one thing, or adjust nothing and just notice. A hard week is just information, not something to make up for.
 
-## Where this lives in the planner
+## How this fits with the planners
 
-Every Calm Brain Co planner is built without scores or streaks, and each one is $3.99. [See all the planners](/shop/).
+This check-in is not a page in any of our planners: a notebook or a sticky note is enough. The planners follow the same idea, with no scores and no streaks, and each one is $3.99. [See all the planners](/shop/).

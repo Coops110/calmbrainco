@@ -24,7 +24,7 @@ The Calm Brain Co priority matrix uses four plain piles: do first, plan for, qui
 
 ## How to use it in under five minutes
 
-Write down everything on your mind without sorting it. Then, one at a time, drop each item into a box: is it urgent and does it matter (do first), does it matter but it can wait (plan for), is it quick and easy regardless of importance (quick wins), or does it belong in let go. Whatever ends up in "do first" becomes today's three priorities.
+[Write down everything on your mind](/blog/brain-dump-page-thats-not-a-blank-box/) without sorting it. Then, one at a time, drop each item into a box: is it urgent and does it matter (do first), does it matter but it can wait (plan for), is it quick and easy regardless of importance (quick wins), or does it belong in let go. Whatever ends up in "do first" becomes today's three priorities.
 
 ## Why three priorities and not five
 

@@ -6,7 +6,7 @@ category: "ADHD"
 tags: ["self-care", "adhd", "wellbeing"]
 ---
 
-Many self-care trackers quietly turn wellbeing into another thing to perform well at: a wellness score, a streak, a percentage to keep climbing. For a brain already managing enough scorekeeping, that is not rest. It is another task wearing a calmer font.
+Many self-care trackers quietly turn wellbeing into another thing to perform well at: a wellness score, [a streak](/blog/habit-trackers-that-dont-punish-you/), a percentage to keep climbing. For a brain already managing enough scorekeeping, that is not rest. It is another task wearing a calmer font.
 
 ## What is a self-care check-in
 

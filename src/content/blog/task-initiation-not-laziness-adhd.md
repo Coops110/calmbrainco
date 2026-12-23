@@ -26,7 +26,7 @@ Breaking the task down until the next piece is small enough to start in the next
 
 No, just the starting edge. Once a task is moving, momentum tends to carry it further than the first tiny step alone. The breakdown is only there to clear the stall, not to turn every task into a checklist of two-minute pieces.
 
-The same stall shows up long before work. An essay sized as "write the essay" is as unstartable as "finish the report", which is why the Big Project Breakdown page in the [ADHD planner for students](/shop/adhd-student-planner/) uses this exact mechanism, pointed at papers and projects instead.
+[The same stall shows up in school](/blog/do-your-best-work-the-night-before/), long before work. An essay sized as "write the essay" is as unstartable as "finish the report", which is why the Big Project Breakdown page in the [ADHD planner for students](/shop/adhd-student-planner/) uses this exact mechanism, pointed at papers and projects instead.
 
 ## Where this lives in the planner
 

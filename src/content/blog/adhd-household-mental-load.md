@@ -24,7 +24,7 @@ A workable system assumes the household, not one person, is the unit that needs 
 
 ## How do you make the load visible in practice
 
-Write the invisible parts down somewhere everyone in the household can see, not just the parts that look like tasks. A mental load dump catches "I'm the only one who knows the school nurse's number" the same way a brain dump catches "I keep forgetting to call the dentist." Pair it with a shared weekly view so where everyone needs to be isn't locked in one person's head either.
+Write the invisible parts down somewhere everyone in the household can see, not just the parts that look like tasks. A mental load dump catches "I'm the only one who knows the school nurse's number" the same way a [brain dump](/blog/brain-dump-page-thats-not-a-blank-box/) catches "I keep forgetting to call the dentist." Pair it with a shared weekly view so where everyone needs to be isn't locked in one person's head either.
 
 ## One shared system or several separate ones
 
@@ -32,4 +32,4 @@ Either can work. The point here isn't that a household needs one single binder; 
 
 ## Where this lives in the planner
 
-The ADHD Family and Household Planner is built around making the load visible: a family week-at-a-glance command page using the brand's usual morning, afternoon and evening blocks, a mental load dump, kid routine cards, a household chore rotation reassigned weekly, a school paperwork tracker, a contact and info sheet, caregiver handoff notes, a family meal rotation, and a one thing for me page for the parent. Get the [ADHD Family and Household Planner](/shop/adhd-family-household-planner/) for $3.99, 10 pages. It pairs with the [ADHD Home Reset Planner](/shop/adhd-home-reset-planner/) for the cleaning side of a household.
+The ADHD Family and Household Planner is built around making the load visible: a family week-at-a-glance command page using the brand's usual morning, afternoon and evening blocks, a mental load dump, kid routine cards, a household chore rotation reassigned weekly, a school paperwork tracker, a contact and info sheet, caregiver handoff notes, a [family meal rotation](/blog/meal-planning-for-brains-that-forget-to-eat/), and a one thing for me page for the parent. Get the [ADHD Family and Household Planner](/shop/adhd-family-household-planner/) for $3.99, 10 pages. It pairs with the [ADHD Home Reset Planner](/shop/adhd-home-reset-planner/) for the cleaning side of a household.

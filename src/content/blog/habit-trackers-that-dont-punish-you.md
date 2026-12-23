@@ -24,7 +24,7 @@ Yes, when a missed day costs nothing. Tracking can be useful for noticing patter
 
 ## What a habit tracker should look like instead
 
-Drop the streak entirely. Each day stands on its own: did you do it or not, no chain to protect, no zero to explain. Skipping Tuesday does not cost you Wednesday. Removing the penalty for being human is usually the difference between a tracker used for a week and one used for months.
+Drop the streak entirely. Each day stands on its own: did you do it or not, no chain to protect, no zero to explain. Skipping Tuesday does not cost you Wednesday. Removing the penalty for being human is usually the difference between a tracker used for a week and one used for months. The same goes for a [self-care check-in](/blog/self-care-checkin-no-score-to-chase/): a few plain questions, and no score.
 
 ## Where this lives in the planner
 

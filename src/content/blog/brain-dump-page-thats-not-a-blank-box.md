@@ -26,7 +26,7 @@ Set a short timer, five minutes is enough. Write whatever is loudest first, in w
 
 ## What to do with the page afterwards
 
-Move at most three items into tomorrow's priorities. Leave the rest on the page. It already did its job by getting out of your head.
+Move at most three items into [tomorrow's priorities](/blog/priority-matrix-choosing-three-things/). Leave the rest on the page. It already did its job by getting out of your head.
 
 ## Where this lives in the planner
 

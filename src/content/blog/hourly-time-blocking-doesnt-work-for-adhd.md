@@ -24,7 +24,7 @@ Instead of an hour-by-hour grid, split the day into three chunks: morning, after
 
 ## Why cap the day at three priorities
 
-The other piece that matters: naming three priorities for the day, not a running list of everything. A long to-do list looks productive and functions as a guilt generator, since most of it will not get done and what is left by evening reads as a list of failures instead of the day's real work. Three items, chosen on purpose, is a list that can actually be finished.
+The other piece that matters: [naming three priorities for the day](/blog/priority-matrix-choosing-three-things/), not a running list of everything. A long to-do list looks productive and functions as a guilt generator, since most of it will not get done and what is left by evening reads as a list of failures instead of the day's real work. Three items, chosen on purpose, is a list that can actually be finished.
 
 ## Does time blocking ever help with ADHD?
 

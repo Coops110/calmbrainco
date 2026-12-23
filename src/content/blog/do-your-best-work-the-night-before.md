@@ -20,7 +20,7 @@ Starting early assumes the hard part is self-control: begin now, and willpower c
 
 ## So is a late start the plan
 
-Not quite. The honest middle ground is breaking the work down so a late start is still a real plan instead of an emergency. A big project with one deadline and no structure in between is the version that goes badly at the last minute. A big project broken into a next tiny step, worked on close to the pressure that makes starting possible, tends to go better, because there's already a known first move instead of a blank page and a clock.
+Not quite. The honest middle ground is breaking the work down so a late start is still a real plan instead of an emergency. A big project with one deadline and no structure in between is the version that goes badly at the last minute. A big project broken into a [next tiny step](/blog/task-initiation-not-laziness-adhd/), worked on close to the pressure that makes starting possible, tends to go better, because there's already a known first move instead of a blank page and a clock.
 
 ## What does this look like in practice
 

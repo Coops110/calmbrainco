@@ -24,7 +24,7 @@ A workable system assumes some weeks get fully logged and some do not, some cate
 
 ## How do you budget with ADHD in practice
 
-A simple monthly routine: look at the overview page once a month, add to the weekly spending log when you remember, and check the bills page when a bill arrives rather than on a fixed schedule.
+A simple monthly routine: look at the overview page once a month, add to the weekly spending log when you remember, and check the [bills page](/blog/bill-tracker-for-forgetful-brains/) when a bill arrives rather than on a fixed schedule.
 
 ## Spreadsheet, app or paper
 

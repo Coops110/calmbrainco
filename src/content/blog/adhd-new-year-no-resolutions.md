@@ -16,7 +16,7 @@ Resolutions quietly assume a few things: sustained motivation over months, consi
 
 ## What happens after the first missed day
 
-For most streak-based systems, a missed day doesn't stay a missed day. It becomes the reason the whole goal gets dropped. The guilt from breaking a chain is often bigger than the cost of the single missed day itself, and the guilt is what actually kills the goal, not the original slip.
+For most [streak-based systems](/blog/habit-trackers-that-dont-punish-you/), a missed day doesn't stay a missed day. It becomes the reason the whole goal gets dropped. The guilt from breaking a chain is often bigger than the cost of the single missed day itself, and the guilt is what actually kills the goal, not the original slip.
 
 ## What's a re-entry point, and why does it work better
 

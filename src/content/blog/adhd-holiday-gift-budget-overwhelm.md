@@ -8,7 +8,7 @@ relatedProduct: "holiday-gift-budget-tracker"
 relatedPageId: "gift-list-budget"
 ---
 
-Gift shopping, meal planning, cards, travel, keeping the magic alive for kids if there are any in the house. The holidays stack several real planning problems on top of each other at once. For an ADHD brain, that stacking is the actual issue, not a lack of holiday spirit.
+Gift shopping, [meal planning](/blog/meal-planning-for-brains-that-forget-to-eat/), cards, travel, keeping the magic alive for kids if there are any in the house. The holidays stack several real planning problems on top of each other at once. For an ADHD brain, that stacking is the actual issue, not a lack of holiday spirit.
 
 ## Why the holidays hit ADHD brains harder
 

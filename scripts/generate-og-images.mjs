@@ -1,10 +1,10 @@
 // Generates one 1200x630 PNG per page into public/og/ before `astro build`
 // runs (HANDOFF.md problem #6: the live site has one portrait 850x1100
 // og-default.png for every page). Hand-built SVG + @resvg/resvg-js rather
-// than satori: the only fonts available locally are variable woff2 files,
-// which the underlying fontdb crate resvg uses cannot load directly, so this
-// renders with the OS's installed sans-serif (Segoe UI on Windows) instead.
-// Close enough for a social preview card; the real page uses Instrument Sans.
+// than satori. The site's variable woff2 files can't be loaded by resvg, so
+// scripts/fonts holds static TTF cuts of the same font (Instrument Sans, OFL).
+// System fonts are switched off, so the images come out identical on any
+// machine, including Cloudflare's build servers.
 import { Resvg } from '@resvg/resvg-js';
 import { mkdir, writeFile, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -13,6 +13,14 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const outDir = path.join(root, 'public', 'og');
+
+const FONT = 'Instrument Sans';
+const fontDir = path.join(__dirname, 'fonts');
+const fontOptions = {
+  loadSystemFonts: false,
+  fontFiles: ['Medium', 'SemiBold', 'Bold'].map((w) => path.join(fontDir, `InstrumentSans-${w}.ttf`)),
+  defaultFontFamily: FONT,
+};
 
 const COLORS = {
   cream: '#FAF6EE',
@@ -27,38 +35,71 @@ function escapeXml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-// Greedy character-count wrap. Good enough for a title card; not a real
-// text-measurement layout engine.
-function wrap(text, maxCharsPerLine, maxLines) {
-  const words = text.split(' ');
-  const lines = [];
-  let current = '';
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length > maxCharsPerLine && current) {
-      lines.push(current);
-      current = word;
-    } else {
-      current = candidate;
-    }
-    if (lines.length === maxLines - 1 && lines.length > 0) break;
+const W = 1200;
+const H = 630;
+const LEFT = 96;
+const MAX_TEXT_WIDTH = W - LEFT * 2;
+const MAX_LINES = 3;
+const TITLE_SIZES = [72, 68, 64, 60, 56, 52, 48];
+
+// Real rendered width of a line of title text, in pixels.
+function textWidth(text, fontSize) {
+  const svg = `<svg width="4000" height="200" xmlns="http://www.w3.org/2000/svg"><text x="0" y="120" font-family="${FONT}" font-size="${fontSize}" font-weight="700">${escapeXml(text)}</text></svg>`;
+  const box = new Resvg(svg, { font: fontOptions }).getBBox();
+  if (!box || !box.width) throw new Error(`Could not measure "${text}": is ${fontDir} missing its fonts?`);
+  return box.x + box.width;
+}
+
+// Every way to split the words into exactly `count` lines.
+function splits(words, count) {
+  if (count === 1) return [[words.join(' ')]];
+  const out = [];
+  for (let i = 1; i <= words.length - count + 1; i++) {
+    for (const rest of splits(words.slice(i), count - 1)) out.push([words.slice(0, i).join(' '), ...rest]);
   }
-  if (current) lines.push(current);
-  if (lines.length > maxLines) lines.length = maxLines;
-  return lines;
+  return out;
+}
+
+// Largest size at which the whole title fits, on as few lines as possible,
+// broken where the lines come out most even. Never drops words: a title that
+// can't fit stops the build instead.
+function fitTitle(title) {
+  const words = title.split(/\s+/);
+  const widths = new Map();
+  const width = (line) => {
+    if (!widths.has(line)) widths.set(line, textWidth(line, 100) / 100);
+    return widths.get(line);
+  };
+  const widest = (lines) => Math.max(...lines.map(width));
+  const best = [];
+  for (let count = 1; count <= Math.min(MAX_LINES, words.length); count++) {
+    best.push(splits(words, count).reduce((a, b) => (widest(b) < widest(a) ? b : a)));
+  }
+  for (const size of TITLE_SIZES) {
+    const lines = best.find((candidate) => widest(candidate) * size <= MAX_TEXT_WIDTH);
+    if (lines) return { lines, size };
+  }
+  throw new Error(`Title too long for a share image: "${title}"`);
 }
 
 function card({ eyebrow, title, caption }) {
-  const W = 1200;
-  const H = 630;
-  const lines = wrap(title, 22, 3);
-  const titleFontSize = lines.length >= 3 ? 56 : 64;
-  const lineHeight = titleFontSize * 1.12;
-  const titleBlockHeight = lines.length * lineHeight;
-  const titleStartY = 300 - titleBlockHeight / 2 + titleFontSize * 0.8;
+  const { lines, size: titleFontSize } = fitTitle(title);
+  const lineHeight = titleFontSize * 1.14;
+  // The label and title are stacked as one block and centred together in the
+  // space under the logo, so the label can never touch the title.
+  const labelSize = 24;
+  const labelGap = 30;
+  const capHeight = 0.7;
+  const labelHeight = eyebrow ? labelSize * capHeight + labelGap : 0;
+  const blockHeight = labelHeight + titleFontSize * capHeight + (lines.length - 1) * lineHeight;
+  const areaTop = 180;
+  const areaBottom = caption ? 510 : 570;
+  const blockTop = (areaTop + areaBottom - blockHeight) / 2;
+  const labelY = blockTop + labelSize * capHeight;
+  const titleStartY = blockTop + labelHeight + titleFontSize * capHeight;
 
   const titleTspans = lines
-    .map((line, i) => `<tspan x="96" y="${titleStartY + i * lineHeight}">${escapeXml(line)}</tspan>`)
+    .map((line, i) => `<tspan x="${LEFT}" y="${titleStartY + i * lineHeight}">${escapeXml(line)}</tspan>`)
     .join('');
 
   return `
@@ -70,20 +111,20 @@ function card({ eyebrow, title, caption }) {
   <circle cx="120" cy="120" r="28" fill="${COLORS.sage}" />
   <circle cx="120" cy="120" r="16" fill="${COLORS.cream}" />
   <circle cx="120" cy="120" r="7" fill="${COLORS.sage}" />
-  <text x="164" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="${COLORS.ink}">Calm Brain Co</text>
+  <text x="164" y="130" font-family="${FONT}" font-size="30" font-weight="700" fill="${COLORS.ink}">Calm Brain Co</text>
 
-  ${eyebrow ? `<text x="96" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="2" fill="${COLORS.inkSoft}">${escapeXml(eyebrow.toUpperCase())}</text>` : ''}
+  ${eyebrow ? `<text x="${LEFT}" y="${labelY}" font-family="${FONT}" font-size="${labelSize}" font-weight="600" letter-spacing="2" fill="${COLORS.inkSoft}">${escapeXml(eyebrow.toUpperCase())}</text>` : ''}
 
-  <text font-family="Segoe UI, Arial, sans-serif" font-size="${titleFontSize}" font-weight="700" fill="${COLORS.ink}">${titleTspans}</text>
+  <text font-family="${FONT}" font-size="${titleFontSize}" font-weight="700" fill="${COLORS.ink}">${titleTspans}</text>
 
-  ${caption ? `<text x="96" y="${H - 72}" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="500" fill="${COLORS.sageDeep}">${escapeXml(caption)}</text>` : ''}
+  ${caption ? `<text x="${LEFT}" y="${H - 72}" font-family="${FONT}" font-size="26" font-weight="500" fill="${COLORS.sageDeep}">${escapeXml(caption)}</text>` : ''}
 </svg>`;
 }
 
 async function renderCard(name, opts) {
   const svg = card(opts);
   const resvg = new Resvg(svg, {
-    font: { loadSystemFonts: true, defaultFontFamily: 'Segoe UI' },
+    font: fontOptions,
     background: COLORS.cream,
   });
   const png = resvg.render().asPng();
